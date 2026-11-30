@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { listHotelSlugs } from "@/lib/hotelSlug";
 
 export const STATION_COOKIE = "tb_hotel_station";
 // Service affiché sur un poste qui en porte plusieurs (id du service, pas un secret :
@@ -29,6 +30,16 @@ export async function liveStationTokens(admin, hotelId, tokens) {
   if (!tokens.length) return [];
   const { data } = await admin.from("hotel_stations").select("token_hash").eq("hotel_id", hotelId).in("token_hash", tokens.map(sha256));
   const live = new Set((data ?? []).map((r) => r.token_hash));
+  return tokens.filter((t) => live.has(sha256(t)));
+}
+
+// Comme liveStationTokens, mais pour tous les hôtels : un poste peut porter des services de
+// plusieurs hôtels d'un même groupe (même équipe technique, par exemple). Le plafond de
+// 3 services s'applique à l'appareil, tous hôtels confondus.
+export async function liveStationTokensAny(admin, tokens) {
+  if (!tokens.length) return [];
+  const { data } = await admin.from("hotel_stations").select("token_hash, label").in("token_hash", tokens.map(sha256));
+  const live = new Set((data ?? []).filter((r) => r.label !== PENDING_LABEL).map((r) => r.token_hash));
   return tokens.filter((t) => live.has(sha256(t)));
 }
 
@@ -123,6 +134,23 @@ export async function getHotelContext() {
       .in("token_hash", tokens.map(sha256));
     const valid = (rows ?? []).filter((r) => r.hotels);
     if (valid.length) {
+      // Un poste qui porte des services de PLUSIEURS hôtels (même équipe pour deux hôtels) :
+      // on affiche le service choisi, et l'hôtel est celui de ce service. Un ancien poste
+      // (sans service) dans le lot garde le comportement d'avant, pour ne rien casser.
+      if (new Set(valid.map((r) => r.hotels.id)).size > 1 && valid.every((r) => r.service_id)) {
+        const slugs = await listHotelSlugs(admin);
+        const all = valid
+          .filter((r) => r.hotel_services?.active)
+          .map((r) => ({ ...r.hotel_services, stationId: r.id, hotelId: r.hotels.id, hotelName: r.hotels.name, hotelSlug: slugs.find((h) => h.id === r.hotels.id)?.slug ?? null, hotelRow: r.hotels }))
+          .sort((a, b) => a.hotelName.localeCompare(b.hotelName) || a.position - b.position);
+        if (all.length === 0) return null;
+        const wantedService = jar.get(SERVICE_COOKIE)?.value;
+        const chosen = all.find((s) => s.id === wantedService) ?? all[0];
+        const supervisor = await readSupervisor(admin, chosen.hotelId, jar.get(SUPERVISOR_COOKIE)?.value);
+        const services = all.map(({ hotelRow, ...s }) => s);
+        const { hotelRow, ...service } = chosen;
+        return { mode: "station", hotel: hotelRow, station: { id: chosen.stationId }, service, services, supervisor, admin };
+      }
       const hotel = valid[0].hotels;
       const same = valid.filter((r) => r.hotels.id === hotel.id);
       // Ancien poste (sans service) : il voit tout l'hôtel, comme avant.
@@ -131,7 +159,7 @@ export async function getHotelContext() {
 
       const services = same
         .filter((r) => r.hotel_services?.active)
-        .map((r) => ({ ...r.hotel_services, stationId: r.id }))
+        .map((r) => ({ ...r.hotel_services, stationId: r.id, hotelId: hotel.id, hotelName: hotel.name }))
         .sort((a, b) => a.position - b.position);
       // Tous les services de ce poste ont été désactivés : plus d'accès.
       if (services.length === 0) return null;

@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getHotelContext } from "@/lib/hotelAuth";
 import { listHotelSlugs } from "@/lib/hotelSlug";
@@ -39,6 +39,9 @@ export default async function HotelCahierPage({ params, searchParams }) {
 
   const ctx = await getHotelContext();
   if (ctx && ctx.hotel.id === entry.id) return <CahierView ctx={ctx} />;
+  // Poste qui porte aussi un service de cet hôtel (même équipe pour deux hôtels) : on le sélectionne.
+  const mine = ctx?.mode === "station" ? ctx.services?.find((s) => s.hotelId === entry.id) : null;
+  if (mine) redirect(`/api/hotel/service?serviceId=${mine.id}&next=${encodeURIComponent(`/hotel/${slug}/cahier`)}`);
 
   const { data: hotel } = await admin.from("hotels").select("name, logo_url").eq("id", entry.id).single();
   return <ActivationGate linkSecret={linkSecret} slug={slug} hotelName={hotel?.name ?? entry.name} logoUrl={hotel?.logo_url ?? null} />;

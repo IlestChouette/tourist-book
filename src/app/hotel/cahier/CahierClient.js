@@ -64,6 +64,12 @@ export default function CahierClient({ showNames = false, hotelName, mode, today
   }, [day, today, filterService, load]);
 
   async function switchService(id) {
+    // Service d'un autre hôtel du même poste : on passe par l'adresse de cet hôtel.
+    const target = deviceServices.find((s) => s.id === id);
+    if (target?.hotelSlug && target.hotelId !== deviceServices.find((s) => s.id === service?.id)?.hotelId) {
+      window.location.assign(`/api/hotel/service?serviceId=${id}&next=${encodeURIComponent(`/hotel/${target.hotelSlug}/cahier`)}`);
+      return;
+    }
     await fetch("/api/hotel/service", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ serviceId: id }) });
     window.location.reload();
   }
@@ -272,6 +278,7 @@ export default function CahierClient({ showNames = false, hotelName, mode, today
                   className={`${bigBtn} border-2 ${s.id === service.id ? "border-ink bg-ink text-sand" : "border-sand-dim bg-sand text-ink hover:border-ink"}`}
                 >
                   {s.name}
+                  {new Set(deviceServices.map((d) => d.hotelId)).size > 1 && <span className="ml-2 text-sm font-normal opacity-70">· {s.hotelName}</span>}
                 </button>
               ))}
             </div>
