@@ -5,6 +5,10 @@ import { BlogBlock } from "@/components/BlogBlocks";
 import { blogPosts, getBlogPost } from "@/data/blogPosts";
 import { blogSeo } from "@/data/blogSeo";
 import { cityPages } from "@/data/cityPages";
+import ContactButton from "@/components/ContactButton";
+
+// Articles destinés aux hôtels : le message de fin renvoie vers la démo du cahier, pas vers le livret.
+const HOTEL_POSTS = ["cahier-de-consignes-hotel-histoire-numerique"];
 
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", { year: "numeric", month: "long", day: "numeric" });
 
@@ -97,6 +101,16 @@ export default async function BlogPostPage({ params }) {
           </section>
         )}
 
+        {HOTEL_POSTS.includes(post.slug) ? (
+          <div className="mt-14 rounded-xl border border-sand-dim bg-sand-card p-7 text-center">
+            <p className="font-display italic text-xl text-ink">Vous gérez un hôtel ?</p>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">Essayez le cahier de consignes 14 jours, gratuitement, sans carte bancaire. On configure votre premier service ensemble.</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+              <ContactButton locale="fr" variant="solid" intent="demo" />
+              <Link href="/hotel" className="font-bold text-aqua-deep underline underline-offset-4">Découvrir l&apos;espace hôtels</Link>
+            </div>
+          </div>
+        ) : (
         <div className="mt-14 rounded-xl border border-sand-dim bg-sand-card p-7 text-center">
           <p className="font-display italic text-xl text-ink">{conciergerie ? "Vous gérez des logements, pour vous ou pour vos propriétaires ?" : "Envie d'un livret comme celui-ci pour votre logement ?"}</p>
           {conciergerie && <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">Un seul compte gère autant de logements que vous le voulez : chacun a son livret numérique à votre logo, en français, anglais et espagnol, que vous modifiez en ligne sans rien imprimer.</p>}
@@ -107,6 +121,7 @@ export default async function BlogPostPage({ params }) {
             Créer mon compte gratuit →
           </Link>
         </div>
+        )}
         <section className="mt-12" aria-labelledby="related">
           <h2 id="related" className="font-display italic text-2xl text-ink">À lire aussi</h2>
           <ul className="mt-4 grid gap-3">

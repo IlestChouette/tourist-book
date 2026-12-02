@@ -22,7 +22,7 @@ const content = {
       "(accès par code) : aucune donnée personnelle — l'accès se fait avec un code numérique partagé par l'hôtelier, sans inscription.",
     s2PremiumLabel: "De l'hôte, offre Premium",
     s2PremiumBody:
-      "(check-in électronique) : nom (indiqué par l'hôtelier lors de la création de la réservation), téléphone, email, nationalité, numéro de pièce d'identité ou passeport, une photo de ce document, une photo type selfie pour vérification, une signature électronique, ainsi que les dates du séjour.",
+      "(check-in électronique) : nom (indiqué par l'hôtelier lors de la création de la réservation), téléphone, email, nationalité, numéro de pièce d'identité ou passeport, une photo de ce document, une photo type selfie pour vérification, une signature électronique, ainsi que les dates du séjour. Si l'hôte active l'inventaire du logement, nous conservons aussi la signature de cet inventaire et les éventuelles remarques du voyageur.",
     s2TechLabel: "Données techniques",
     s2TechBody: "cookies strictement nécessaires au maintien de la session et à l'accès au livret, et à la mémorisation de la langue choisie (voir section 8).",
     s3Title: "3. Finalité et base juridique",
@@ -103,7 +103,7 @@ const content = {
       "(code-based access): no personal data — access is done with a numeric code shared by the host, no sign-up required.",
     s2PremiumLabel: "From the guest, Premium plan",
     s2PremiumBody:
-      "(electronic check-in): name (entered by the host when creating the booking), phone, email, nationality, ID document or passport number, a photo of that document, a selfie-type photo for verification, an electronic signature, and the stay dates.",
+      "(electronic check-in): name (entered by the host when creating the booking), phone, email, nationality, ID document or passport number, a photo of that document, a selfie-type photo for verification, an electronic signature, and the stay dates. If the host turns on the property inventory, we also keep the signature on that inventory and any remarks the guest makes about it.",
     s2TechLabel: "Technical data",
     s2TechBody: "cookies strictly necessary to keep the session active, give access to the welcome book, and remember the chosen language (see section 8).",
     s3Title: "3. Purpose and legal basis",
@@ -184,7 +184,7 @@ const content = {
       "(acceso por código): ningún dato personal — el acceso se hace con un código numérico compartido por el hotelero, sin registro.",
     s2PremiumLabel: "Del huésped, plan Premium",
     s2PremiumBody:
-      "(check-in electrónico): nombre (indicado por el hotelero al crear la reserva), teléfono, email, nacionalidad, número de documento de identidad o pasaporte, una fotografía de dicho documento, una fotografía tipo selfie para verificación, una firma electrónica, y las fechas de estancia.",
+      "(check-in electrónico): nombre (indicado por el hotelero al crear la reserva), teléfono, email, nacionalidad, número de documento de identidad o pasaporte, una fotografía de dicho documento, una fotografía tipo selfie para verificación, una firma electrónica, y las fechas de estancia. Si el anfitrión activa el inventario del alojamiento, también conservamos la firma de ese inventario y las observaciones que el viajero haga sobre él.",
     s2TechLabel: "Datos técnicos",
     s2TechBody: "cookies estrictamente necesarias para mantener la sesión iniciada, el acceso al livret, y recordar el idioma elegido (ver sección 8).",
     s3Title: "3. Finalidad y base jurídica",

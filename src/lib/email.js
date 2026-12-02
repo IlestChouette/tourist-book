@@ -833,6 +833,28 @@ const LOST_ITEM_COPY = {
 };
 
 // Email au client : trilingue (l'hôtel ne connaît pas toujours sa langue).
+// Prévient l'hôte quand un voyageur a signé l'inventaire, et s'il a signalé des différences.
+export async function sendInventorySignedNotification({ hostEmail, propertyName, guestName, notesCount }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !hostEmail) return { sent: false, reason: "not_configured" };
+
+  const subject = `Inventaire signé — ${propertyName}`;
+  const text = [
+    `${guestName} a confirmé et signé l'inventaire de « ${propertyName} ».`,
+    notesCount > 0
+      ? `${notesCount} différence${notesCount > 1 ? "s" : ""} signalée${notesCount > 1 ? "s" : ""} : à consulter dans la réservation, depuis votre espace Tourist Book.`
+      : "Aucune différence signalée pour le moment. Le voyageur peut encore en signaler pendant 4 heures.",
+  ].join("\n\n");
+
+  const { error } = await new Resend(apiKey).emails.send({ from: "Tourist Book <notifications@tourist-book.com>", to: hostEmail, subject, text });
+  if (error) {
+    await logEmail({ recipient: hostEmail, subject, template: "inventory_signed_notification", status: "failed", error: error.message });
+    throw new Error(`Resend API error: ${error.name} — ${error.message}`);
+  }
+  await logEmail({ recipient: hostEmail, subject, template: "inventory_signed_notification", status: "sent" });
+  return { sent: true };
+}
+
 export async function sendLostItemGuestEmail({ to, hotelName, replyTo, description, photoUrl, link }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "not_configured" };

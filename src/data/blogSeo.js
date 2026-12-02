@@ -1,6 +1,18 @@
 // Titres et descriptions pensés pour les résultats Google (≈ 60 et ≈ 155 caractères) ; le titre long
 // reste le H1 de l'article. Le titre de page est « seoTitle — Tourist Book ».
 export const blogSeo = {
+  "cahier-de-consignes-hotel-histoire-numerique": {
+    seoTitle: "Cahier de consignes d'hôtel : histoire et usage",
+    description: "À quoi sert le cahier de consignes d'un hôtel ? Son histoire, pourquoi il compte pour la transmission entre équipes, et son passage au numérique.",
+    // Réponses tirées de l'article lui-même (rien d'ajouté).
+    faq: [
+      { q: "À quoi sert le cahier de consignes d'un hôtel ?", a: "À transmettre l'information entre les équipes et les services : ce que l'équipe du soir a vu, l'équipe du matin doit pouvoir le savoir. Il garde la continuité, indique qui a pris en charge quoi, et garde une trace des problèmes qui reviennent." },
+      { q: "D'où vient le cahier de consignes ?", a: "Il n'a pas d'inventeur ni de date connus. Le besoin est aussi ancien que le travail en équipes qui se relaient : dès qu'un lieu fonctionne jour et nuit, ce que sait l'un doit passer à l'autre." },
+      { q: "Quelles sont les limites du cahier papier ?", a: "On le lit une fois puis on l'oublie, rien n'indique si une consigne a été faite, l'écriture n'est pas toujours lisible, et on ne peut pas mesurer ce qui revient ou le temps mis à régler un problème." },
+      { q: "Qu'apporte un cahier de consignes numérique ?", a: "Un cahier par service, une validation par code personnel, les urgences en haut tant qu'elles ne sont pas faites, un récapitulatif par email avant chaque relève et des statistiques pour la direction." },
+      { q: "Combien coûte le cahier de consignes Tourist Book ?", a: "15 € par service et par mois, avec 14 jours d'essai gratuit jusqu'à 3 services, sans carte bancaire." },
+    ],
+  },
   "airbnb-regles-de-la-maison-20-novembre-2026": {
     seoTitle: "Airbnb règles de la maison : 20 novembre 2026",
     description: "Airbnb change ses règles de la maison le 20 novembre 2026. Ce que les hôtes doivent modifier dans leur annonce et leur livret d'accueil.",

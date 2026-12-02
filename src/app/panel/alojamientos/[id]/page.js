@@ -23,6 +23,9 @@ const content = {
     reservations: "Réservations et check-in →",
     statistics: "Statistiques →",
     transferts: "Demandes de transfert →",
+    inventory: "Inventaire →",
+    premiumBadge: "Plan Premium",
+    premiumHint: "Ces fonctions font partie du plan Premium. Pour y passer, écrivez-nous :",
     requestCancel: "Demander la résiliation",
     deleting: "Suppression…",
     delete: "Supprimer le logement",
@@ -45,6 +48,9 @@ const content = {
     reservations: "Bookings and check-in →",
     statistics: "Statistics →",
     transferts: "Transfer requests →",
+    inventory: "Inventory →",
+    premiumBadge: "Premium plan",
+    premiumHint: "These features are part of the Premium plan. To upgrade, write to us:",
     requestCancel: "Request cancellation",
     deleting: "Deleting…",
     delete: "Delete property",
@@ -67,6 +73,9 @@ const content = {
     reservations: "Reservas y check-in →",
     statistics: "Estadísticas →",
     transferts: "Solicitudes de transfer →",
+    inventory: "Inventario →",
+    premiumBadge: "Plan Premium",
+    premiumHint: "Estas funciones forman parte del plan Premium. Para pasarte, escríbenos:",
     requestCancel: "Solicitar cancelación",
     deleting: "Eliminando…",
     delete: "Eliminar alojamiento",
@@ -181,6 +190,13 @@ export default function AlojamientoDetallePage({ params }) {
           </p>
         </div>
 
+        {active && property.plan !== "premium" && (
+          <p className="mt-4 text-sm text-ink/70">
+            {t.premiumHint}{" "}
+            <a href="mailto:allo@ilestchouette.fr?subject=Passer%20au%20plan%20Premium" className="font-bold text-aqua-deep underline underline-offset-2">allo@ilestchouette.fr</a>
+          </p>
+        )}
+
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
@@ -220,6 +236,21 @@ export default function AlojamientoDetallePage({ params }) {
               {t.statistics}
             </Link>
           )}
+          {active && property.plan === "premium" && (
+            <Link
+              href={`/panel/alojamientos/${id}/inventaire`}
+              className="inline-block rounded border border-aqua-deep px-5 py-3 font-bold text-aqua-deep transition-colors hover:bg-aqua-deep hover:text-sand-card"
+            >
+              {t.inventory}
+            </Link>
+          )}
+          {active && property.plan !== "premium" &&
+            [t.reservations, t.statistics, t.inventory].map((label) => (
+              <span key={label} aria-disabled="true" className="inline-flex items-center gap-2 rounded border border-sand-dim px-5 py-3 font-bold text-ink/60">
+                {label.replace(" →", "")}
+                <span className="rounded-full bg-aqua/35 px-2.5 py-0.5 text-xs font-bold text-aqua-deep">{t.premiumBadge}</span>
+              </span>
+            ))}
           {active && property.postal_code?.startsWith("06") && (
             <Link
               href={`/panel/alojamientos/${id}/transferts`}

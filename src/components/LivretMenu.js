@@ -5,6 +5,7 @@ import QRCode from "qrcode";
 import { fullAddress } from "@/lib/address";
 import TransfertForm from "./TransfertForm";
 import CarnetPanel from "./CarnetPanel";
+import InventoryGuest from "./InventoryGuest";
 import CarteInteractive from "./CarteInteractive";
 import FormattedText from "./FormattedText";
 import { CustomIcon, cleanCustomButtons } from "@/lib/customButtons";
@@ -24,6 +25,7 @@ const content = {
     tours: "Tours",
     carteLocale: "Carte locale",
     livreOr: "Livre d'or",
+    inventaire: "Inventaire",
     close: "Fermer",
     copyPassword: "Copier le mot de passe",
     copied: "Copié !",
@@ -73,6 +75,7 @@ const content = {
     tours: "Tours",
     carteLocale: "Local map",
     livreOr: "Guestbook",
+    inventaire: "Inventory",
     close: "Close",
     copyPassword: "Copy password",
     copied: "Copied!",
@@ -122,6 +125,7 @@ const content = {
     tours: "Tours",
     carteLocale: "Mapa local",
     livreOr: "Libro de oro",
+    inventaire: "Inventario",
     close: "Cerrar",
     copyPassword: "Copiar contraseña",
     copied: "¡Copiado!",
@@ -321,6 +325,16 @@ function BookIcon() {
     <svg {...iconProps} className="h-full w-full">
       <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13z" />
       <path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z" />
+    </svg>
+  );
+}
+
+function ChecklistIcon() {
+  return (
+    <svg {...iconProps} className="h-full w-full">
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <path d="M9 3h6v3H9z" />
+      <path d="M8.5 12.5l1.6 1.6 3-3.2M8.5 17h7" />
     </svg>
   );
 }
@@ -599,6 +613,8 @@ export default function LivretMenu({ property, slug, locale = "fr", isDemo = fal
     { key: "tours", label: t.tours, icon: <CompassIcon /> },
     { key: "carte", label: t.carteLocale, icon: <PinIcon /> },
     { key: "carnet", label: t.livreOr, icon: <BookIcon /> },
+    // Inventaire : plan Premium, et seulement si l'hôte l'a activé.
+    ...(property.plan === "premium" && property.inventory_enabled ? [{ key: "inventaire", label: t.inventaire, icon: <ChecklistIcon /> }] : []),
   ];
 
   const showDemoLink = isDemo && property.plan === "premium";
@@ -905,6 +921,7 @@ export default function LivretMenu({ property, slug, locale = "fr", isDemo = fal
                     <CarteInteractive property={property} locale={locale} />
                   )}
                   {displayedItem.key === "carnet" && <CarnetPanel slug={slug} locale={locale} />}
+                  {displayedItem.key === "inventaire" && <InventoryGuest slug={slug} locale={locale} />}
                 </>
               )}
             </div>

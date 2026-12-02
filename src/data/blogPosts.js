@@ -5,6 +5,78 @@ import { WifiIcon, CompassIcon, CarIcon, ChatIcon, ShieldIcon, BookIcon, UsersIc
 // chance d'être indexée par Google.
 export const blogPosts = [
   {
+    slug: "cahier-de-consignes-hotel-histoire-numerique",
+    title: "Le cahier de consignes d'hôtel : son histoire, son utilité, et son passage au numérique",
+    metaDescription:
+      "À quoi sert le cahier de consignes d'un hôtel ? D'où vient cette habitude, pourquoi elle compte pour le bon fonctionnement de l'hôtel, et comment le cahier devient numérique.",
+    excerpt: "De la relève orale au cahier papier, puis au cahier numérique : pourquoi transmettre les consignes entre équipes est l'une des bases d'un hôtel qui fonctionne bien.",
+    publishedAt: "2026-11-30",
+    blocks: [
+      {
+        type: "lead",
+        text: "Dans beaucoup d'hôtels, un cahier est posé sur le comptoir de la réception. Son rôle tient en une phrase : ce que l'équipe du soir a vu, l'équipe du matin doit pouvoir le savoir. Voici d'où vient cette habitude, pourquoi elle compte autant, et comment elle devient numérique.",
+      },
+      {
+        type: "text",
+        heading: "D'où vient le cahier de consignes ?",
+        paragraphs: [
+          "Personne ne peut le dater : il n'a pas d'inventeur connu, et nous n'avons trouvé aucune histoire documentée du cahier de consignes d'hôtel. Ce que l'on peut dire, c'est que le besoin est aussi ancien que le travail en équipes qui se relaient. Dès qu'un lieu fonctionne jour et nuit, ce que sait l'un doit passer à l'autre.",
+          "L'hôtel n'est pas le seul métier concerné. À l'hôpital, la relève entre équipes soignantes est un moment pensé pour transmettre l'information, et le cahier de liaison existe aujourd'hui aussi en version numérique dans le secteur de la santé. Partout où l'on se passe le relais, on cherche la même chose : que rien d'important ne se perde au changement d'équipe.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Pourquoi il compte autant dans un hôtel",
+        paragraphs: [
+          "Un hôtel, ce sont plusieurs services (réception, étages, technique, conciergerie) et plusieurs équipes dans la journée : matin, soir, nuit. Le client, lui, ne voit pas ces frontières. Pour lui, l'hôtel est un seul interlocuteur : s'il a signalé une fuite au soir, il attend qu'elle soit réglée le lendemain, peu importe qui est de service.",
+        ],
+      },
+      {
+        type: "icons",
+        items: [
+          { icon: MoonIcon, title: "La continuité", text: "Ce qui est dit à 22 h existe encore à 6 h. L'équipe qui arrive reprend là où l'autre s'est arrêtée." },
+          { icon: UsersIcon, title: "Chaque message à la bonne équipe", text: "Une consigne pour la technique n'a pas à se perdre parmi celles de la réception." },
+          { icon: ShieldIcon, title: "La responsabilité", text: "Savoir qui a pris en charge quoi, et quand, évite les « je croyais que c'était fait »." },
+          { icon: BookIcon, title: "La mémoire de l'hôtel", text: "Les problèmes qui reviennent se voient quand on garde une trace et qu'on la relit." },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Des relèves orales au cahier papier",
+        paragraphs: [
+          "La première forme est orale : on se parle au moment de passer le relais. C'est rapide et humain, mais cela dépend de la mémoire et de la présence de chacun, et rien n'en reste ensuite. Le cahier papier a répondu à cette limite : on écrit, l'équipe suivante lit.",
+          "Pendant longtemps, cela a suffi. Mais plus l'hôtel a de services et d'équipes, plus le papier montre ses limites : on le lit une fois, puis on l'oublie ; rien n'indique si une consigne a été faite ; l'écriture n'est pas toujours lisible ; et on ne peut pas répondre à des questions simples comme « quelle chambre revient sans cesse ? » ou « combien de temps met-on à régler un problème ? ».",
+        ],
+      },
+      {
+        type: "steps",
+        items: [
+          { n: "1", title: "La relève orale", text: "On se parle au changement d'équipe. Rapide, mais rien n'en reste." },
+          { n: "2", title: "Le cahier papier", text: "On écrit, l'équipe suivante lit. Une trace, mais pas de suivi ni de validation." },
+          { n: "3", title: "Messages et feuilles partagées", text: "Certaines équipes complètent avec des messages de groupe ou des tableurs. Plus rapide, mais l'information se disperse." },
+          { n: "4", title: "Le cahier numérique", text: "Un cahier par service, validé par chacun, suivi jusqu'au bout et lisible par la direction." },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Du cahier papier à Tourist Book",
+        paragraphs: [
+          "Tourist Book est parti d'une idée simple : garder ce qui fait la force du cahier (un endroit unique, écrit en quelques secondes, que tout le monde voit) et lui ajouter ce que le papier ne sait pas faire.",
+          "Chaque service a son cahier, et chaque message arrive à la bonne équipe. Chacun valide avec son code personnel : la direction sait qui a fait quoi, et quand. Ce qui est urgent reste en haut tant que ce n'est pas fait, et un récapitulatif part par email avant chaque relève. Pour la direction, des statistiques montrent les chambres qui reviennent et le temps mis à régler les problèmes, avec des exports Excel et PDF à vos couleurs.",
+          "Tourist Book ne remplace pas votre logiciel de gestion : il fait une seule chose, la transmission entre équipes. Il est prêt en une dizaine de minutes, sans formation, et coûte 15 € par service et par mois. L'essai est gratuit pendant 14 jours, jusqu'à 3 services, sans carte bancaire. Le produit est jeune : les premiers hôtels sont accompagnés personnellement, et on configure ensemble leur premier service.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Ce que l'équipe du soir a vu, l'équipe du matin doit pouvoir le savoir.",
+      },
+      {
+        type: "note",
+        text: "Rédigé en novembre 2026. Nous n'avons trouvé aucune source qui retrace l'histoire du cahier de consignes d'hôtel : cet article décrit donc l'évolution des pratiques sans date ni origine précise. Pour la santé : le cahier de liaison numérique est présenté par l'Agence du Numérique en Santé (esante.gouv.fr).",
+      },
+    ],
+  },
+  {
     slug: "airbnb-regles-de-la-maison-20-novembre-2026",
     title: "Airbnb change ses règles de la maison le 20 novembre 2026 : ce que les hôtes doivent savoir",
     metaDescription:

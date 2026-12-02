@@ -142,6 +142,22 @@ export default function HotelLandingPage() {
         </div>
       </section>
 
+      {/* La vidéo : le cahier en 1 min 40 */}
+      <section className="mx-auto max-w-4xl px-6 py-14 md:py-16">
+        <h2 className="text-center font-display italic text-3xl text-ink sm:text-4xl">Le cahier en moins de deux minutes.</h2>
+        <video
+          className="mt-8 aspect-video w-full rounded-2xl bg-sand-card shadow-[0_18px_40px_-20px_rgba(18,32,42,0.45)]"
+          controls
+          playsInline
+          preload="none"
+          poster="/videos/cahier-consignes-hotels.jpg"
+          aria-label="Présentation vidéo du cahier de consignes numérique Tourist Book, avec voix et sous-titres en français"
+        >
+          <source src="/videos/cahier-consignes-hotels.mp4" type="video/mp4" />
+        </video>
+        <p className="mt-3 text-center text-sm text-ink/70">Voix et sous-titres en français · 1 min 40</p>
+      </section>
+
       {/* Le problème */}
       <section className="mx-auto max-w-5xl px-6 py-16 md:py-20">
         <h2 className="max-w-2xl font-display italic text-3xl text-ink sm:text-4xl">Le cahier papier, vous le connaissez.</h2>

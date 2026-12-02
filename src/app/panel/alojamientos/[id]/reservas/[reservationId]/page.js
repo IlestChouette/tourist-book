@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Hero from "@/components/Hero";
 import { useClientLocale } from "@/lib/i18n/clientLocale";
+import InventoryResult from "@/components/InventoryResult";
 
 const content = {
   fr: {
@@ -229,6 +230,7 @@ export default function ReservaDetallePage({ params }) {
             </div>
           </>
         )}
+        <InventoryResult reservationId={reservationId} locale={locale} />
       </section>
     </main>
   );
