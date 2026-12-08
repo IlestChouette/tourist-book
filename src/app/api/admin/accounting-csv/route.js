@@ -21,6 +21,6 @@ export async function GET(request) {
     return csvResponse(head, rows, "tourist-book-resume-mensuel.csv");
   }
   const head = ["N° facture", "Date", "Mois", "Client", "Email", "Produit", "Montant payé (€)", "TVA (€)", "Lien facture"];
-  const rows = d.bills.map((b) => [b.number ?? "", new Date(b.date * 1000).toISOString().slice(0, 10), monthOf(b.date), b.customer ?? "", b.email, b.product === "cahier" ? "Cahier de consignes" : "Livret d'accueil", eur(b.amount), "0,00", b.url]);
+  const rows = d.bills.map((b) => [b.number ?? "", new Date(b.date * 1000).toISOString().slice(0, 10), monthOf(b.date), b.customer ?? "", b.email, b.product === "cahier" ? "Cahier de consignes" : "Livret d'accueil", eur(b.amount), eur(b.tax), b.url]);
   return csvResponse(head, rows, "tourist-book-factures.csv");
 }

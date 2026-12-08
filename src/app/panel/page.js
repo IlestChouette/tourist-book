@@ -19,7 +19,7 @@ const content = {
     onbText:
       "Nom du logement, adresse, wifi, horaires : le reste peut attendre. Vos voyageurs reçoivent un seul lien avec tout ce dont ils ont besoin.",
     onbCta: "Créer mon premier livret →",
-    onbOffer: "Dès 7 €/mois sans engagement · Ou annuel dès 39,99 €/an avec 1 mois offert",
+    onbOffer: "Dès 7 € HT/mois (8,40 € TTC) sans engagement · Ou annuel dès 39,99 € HT (47,99 € TTC) avec 1 mois offert",
     onbStepsTitle: "Comment ça marche",
     onbSteps: [
       { t: "Ajoutez votre logement", d: "Nom, adresse, wifi, horaires — 5 minutes. Vous complétez le reste quand vous voulez." },
@@ -44,7 +44,7 @@ const content = {
     onbText:
       "Property name, address, wifi, times: the rest can wait. Your guests get a single link with everything they need.",
     onbCta: "Create my first livret →",
-    onbOffer: "From €7/month, no commitment · Or annual from €39.99/year with 1 month free",
+    onbOffer: "From €7/month + VAT (€8.40), no commitment · Or annual from €39.99 + VAT (€47.99) with 1 month free",
     onbStepsTitle: "How it works",
     onbSteps: [
       { t: "Add your property", d: "Name, address, wifi, times — 5 minutes. Complete the rest whenever you like." },
@@ -69,7 +69,7 @@ const content = {
     onbText:
       "Nombre del alojamiento, dirección, wifi, horarios: lo demás puede esperar. Tus huéspedes reciben un solo enlace con todo lo que necesitan.",
     onbCta: "Crear mi primer livret →",
-    onbOffer: "Desde 7 €/mes sin permanencia · O anual desde 39,99 €/año con 1 mes gratis",
+    onbOffer: "Desde 7 €/mes + IVA (8,40 €) sin permanencia · O anual desde 39,99 € + IVA (47,99 €) con 1 mes gratis",
     onbStepsTitle: "Cómo funciona",
     onbSteps: [
       { t: "Añade tu alojamiento", d: "Nombre, dirección, wifi, horarios — 5 minutos. Completas el resto cuando quieras." },

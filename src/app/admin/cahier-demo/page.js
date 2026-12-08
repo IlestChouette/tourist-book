@@ -124,7 +124,7 @@ export default async function CahierDemoPage() {
           </ul>
           <div className="mt-12 flex flex-wrap items-center gap-4 print:hidden">
             <a href="#comment" className="rounded-xl bg-terracotta px-8 py-4 text-lg font-bold text-ink hover:bg-terracotta-deep">Voir comment ça marche ↓</a>
-            <span className="rounded-xl border border-[#f7f1e4]/50 px-6 py-4 text-lg font-bold">15 € par service et par mois</span>
+            <span className="rounded-xl border border-[#f7f1e4]/50 px-6 py-4 text-lg font-bold">15 € HT par service et par mois</span>
           </div>
          </div>
          {videoUrl && (
@@ -238,7 +238,7 @@ export default async function CahierDemoPage() {
       </section>
 
       {/* 6. Prix */}
-      <Section id="prix" eyebrow="Un prix simple" title="15 € par service et par mois. C'est tout." intro="Pas de module à choisir, pas d'option cachée : vous payez les services que vous activez, vous commencez par celui qui en a le plus besoin et vous ajoutez les autres quand vous le voulez.">
+      <Section id="prix" eyebrow="Un prix simple" title="15 € HT par service et par mois (18 € TTC)." intro="Pas de module à choisir, pas d'option cachée : vous payez les services que vous activez, vous commencez par celui qui en a le plus besoin et vous ajoutez les autres quand vous le voulez.">
         <PriceCalc />
         <ul className="mt-6 grid gap-3 text-xl sm:grid-cols-3">
           {["Résiliable à tout moment", "Vos données exportables en Excel", "Mise en route en une dizaine de minutes"].map((t) => (
@@ -288,7 +288,7 @@ export default async function CahierDemoPage() {
           <h2 className="font-display italic text-4xl leading-tight sm:text-6xl">Commençons par un service, aujourd&apos;hui.</h2>
           <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-[#f7f1e4]/90">On configure ensemble le premier cahier, vos équipes l&apos;adoptent dès la prochaine relève, et vous ajoutez les autres services au rythme qui vous convient.</p>
           <p className="mx-auto mt-4 max-w-2xl text-xl font-bold text-[#f4b393]">Les premiers hôtels sont accompagnés personnellement, avec un support à leurs côtés.</p>
-          <p className="mt-8 inline-block rounded-xl border border-[#f7f1e4]/50 px-6 py-4 text-xl font-bold">15 € par service et par mois · résiliable à tout moment</p>
+          <p className="mt-8 inline-block rounded-xl border border-[#f7f1e4]/50 px-6 py-4 text-xl font-bold">15 € HT par service et par mois · résiliable à tout moment</p>
           <p className="mt-10 text-lg text-[#f7f1e4]/80">Tourist Book · Cahier de consignes pour hôtels</p>
         </div>
       </section>

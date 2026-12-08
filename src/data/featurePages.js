@@ -31,7 +31,7 @@ export const featurePages = [
       { q: "Mes voyageurs doivent-ils créer un compte ?", a: "Non. Ils ouvrent le lien reçu, remplissent leur enregistrement, puis reçoivent leurs identifiants d'accès au livret." },
       { q: "Est-ce sécurisé ?", a: "Les documents sont stockés dans un espace privé, visibles seulement par vous, depuis votre panel, via un lien à durée limitée." },
       { q: "Qu'en est-il de la nouvelle politique d'Airbnb sur les règles de la maison ?", a: "Notre article sur les changements du 20 novembre 2026 détaille ce point, notamment la prudence demandée sur la collecte de pièces d'identité. Vérifiez votre cas dans les sources indiquées." },
-      { q: "Combien ça coûte ?", a: "L'offre Premium est à 59,99 € par an ou 10 € par mois en saisonnier, par logement. L'offre annuelle démarre avec 1 mois offert la première fois." },
+      { q: "Combien ça coûte ?", a: "L'offre Premium est à 59,99 € HT (71,99 € TTC) par an ou 10 € HT (12 € TTC) par mois en saisonnier, par logement. L'offre annuelle démarre avec 1 mois offert la première fois." },
     ],
     links: [
       { href: "/blog/enregistrement-voyageurs-loi-check-in-electronique", label: "Enregistrer ses voyageurs : ce que demande la loi" },
@@ -45,7 +45,7 @@ export const featurePages = [
     seoTitle: "Livret d'accueil interactif avec vidéos",
     h1: "Le livret d'accueil interactif, avec photos et vidéos",
     eyebrow: "Livret numérique",
-    metaDescription: "Un livret d'accueil interactif : vidéos pour les clés et les poubelles, carte locale, recherche, assistant, 3 langues. Dès 7 €/mois sans engagement.",
+    metaDescription: "Un livret d'accueil interactif : vidéos pour les clés et les poubelles, carte locale, recherche, assistant, 3 langues. Dès 8,40 € TTC/mois sans engagement.",
     lead: "Un lien ou un QR code, sur le téléphone du voyageur. Pas d'application, pas de PDF : des tuiles, des photos et des vidéos.",
     mock: "livret",
     chips: ["Sans application", "Photos et vidéos", "FR · EN · ES automatiques", "Votre logo et vos couleurs"],
@@ -69,7 +69,7 @@ export const featurePages = [
       { q: "Puis-je ajouter mes propres vidéos ?", a: "Oui : vous pouvez joindre des vidéos et des photos, par exemple pour l'accès au logement, les clés ou les poubelles." },
       { q: "Est-ce que le livret est traduit ?", a: "Oui, en français, anglais et espagnol. Même le texte que vous écrivez vous-même est traduit automatiquement." },
       { q: "Combien de temps pour le créer ?", a: "Environ 5 minutes pour un premier logement : nom, photos, wifi, horaires. Le lien est utilisable tout de suite." },
-      { q: "Combien ça coûte ?", a: "Dès 7 € par mois sans engagement, ou à l'année dès 39,99 € avec 1 mois offert la première fois. L'offre se choisit par logement." },
+      { q: "Combien ça coûte ?", a: "Dès 7 € HT (8,40 € TTC) par mois sans engagement, ou à l'année dès 39,99 € HT (47,99 € TTC) avec 1 mois offert la première fois. L'offre se choisit par logement." },
     ],
     links: [
       { href: "/blog/livret-accueil-numerique-avantages-hote", label: "Livret d'accueil numérique : à quoi ça sert ?" },

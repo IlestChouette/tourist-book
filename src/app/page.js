@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import ContactButton from "@/components/ContactButton";
+import PhoneLinks from "@/components/PhoneLinks";
 import { TabletMockup } from "@/app/hotel/Mockups";
 import PricingCards from "@/components/PricingCards";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -29,7 +30,7 @@ const content = {
   fr: {
     metaTitle: "Tourist Book — Livret d'accueil numérique et check-in",
     metaDescription:
-      "Livret d'accueil numérique et check-in électronique pour hôtes Airbnb de la Côte d'Azur — wifi, horaires, recommandations et traduction par IA, dès 7€/mois.",
+      "Livret d'accueil numérique et check-in électronique pour hôtes Airbnb de la Côte d'Azur — wifi, horaires, recommandations et traduction par IA, dès 8,40 € TTC/mois.",
     login: "Se connecter",
     createAccount: "Créer un compte →",
     eyebrow: "Pour les hôteliers et loueurs de la Côte d'Azur",
@@ -38,7 +39,7 @@ const content = {
       "Wifi, horaires, recommandations locales et check-in électronique — le tout dans un lien envoyé avant leur arrivée. De Beausoleil à Nice.",
     ctaPrimary: "Créer mon compte gratuit →",
     ctaSecondary: "Voir les offres",
-    priceNote: "Dès 7 €/mois sans engagement · Ou annuel dès 39,99 €/an avec 1 mois offert",
+    priceNote: "Dès 7 € HT/mois (8,40 € TTC) sans engagement · Ou annuel dès 39,99 € HT (47,99 € TTC) avec 1 mois offert",
     legalBadge: "Un parcours d'enregistrement conforme à l'article R.611-42.",
     beforeLabel: "Avant",
     beforeText:
@@ -120,7 +121,7 @@ const content = {
   en: {
     metaTitle: "Tourist Book — Digital welcome book and check-in",
     metaDescription:
-      "Digital welcome book and electronic check-in for Airbnb hosts on the French Riviera — wifi, schedule, local tips and AI translation, from €7/month.",
+      "Digital welcome book and electronic check-in for Airbnb hosts on the French Riviera — wifi, schedule, local tips and AI translation, from €8.40/month incl. VAT.",
     login: "Log in",
     createAccount: "Create an account →",
     eyebrow: "For hosts and hoteliers on the French Riviera",
@@ -129,7 +130,7 @@ const content = {
       "Wifi, schedules, local recommendations and electronic check-in — all in one link you send before they arrive. From Beausoleil to Nice.",
     ctaPrimary: "Create my free account →",
     ctaSecondary: "See the plans",
-    priceNote: "From €7/month, no commitment · Or annual from €39.99/year with 1 month free",
+    priceNote: "From €7/month + VAT (€8.40), no commitment · Or annual from €39.99 + VAT (€47.99) with 1 month free",
     legalBadge: "A check-in flow built around Article R.611-42.",
     beforeLabel: "Before",
     beforeText:
@@ -211,7 +212,7 @@ const content = {
   es: {
     metaTitle: "Tourist Book — Livret de acogida digital y check-in",
     metaDescription:
-      "Livret de bienvenida digital y check-in electrónico para anfitriones Airbnb en la Costa Azul — wifi, horarios, recomendaciones y traducción IA, desde 7€/mes.",
+      "Livret de bienvenida digital y check-in electrónico para anfitriones Airbnb en la Costa Azul — wifi, horarios, recomendaciones y traducción IA, desde 8,40 €/mes con IVA.",
     login: "Iniciar sesión",
     createAccount: "Crear cuenta →",
     eyebrow: "Para hoteleros y anfitriones de la Côte d'Azur",
@@ -220,7 +221,7 @@ const content = {
       "Wifi, horarios, recomendaciones locales y check-in electrónico — todo en un enlace que envías antes de que lleguen. Desde Beausoleil hasta Niza.",
     ctaPrimary: "Crear mi cuenta gratis →",
     ctaSecondary: "Ver los planes",
-    priceNote: "Desde 7 €/mes sin permanencia · O anual desde 39,99 €/año con 1 mes gratis",
+    priceNote: "Desde 7 €/mes + IVA (8,40 €) sin permanencia · O anual desde 39,99 € + IVA (47,99 €) con 1 mes gratis",
     legalBadge: "Un registro de viajeros diseñado según el artículo R.611-42.",
     beforeLabel: "Antes",
     beforeText:
@@ -320,10 +321,10 @@ export default async function Home() {
     description: t.metaDescription,
     url: "https://tourist-book.com",
     offers: [
-      { "@type": "Offer", price: "39.99", priceCurrency: "EUR", name: "Essentiel — annuel" },
-      { "@type": "Offer", price: "59.99", priceCurrency: "EUR", name: "Premium — annuel" },
-      { "@type": "Offer", price: "7", priceCurrency: "EUR", name: "Essentiel — saisonnier" },
-      { "@type": "Offer", price: "10", priceCurrency: "EUR", name: "Premium — saisonnier" },
+      { "@type": "Offer", price: "47.99", priceCurrency: "EUR", name: "Essentiel — annuel" },
+      { "@type": "Offer", price: "71.99", priceCurrency: "EUR", name: "Premium — annuel" },
+      { "@type": "Offer", price: "8.40", priceCurrency: "EUR", name: "Essentiel — saisonnier" },
+      { "@type": "Offer", price: "12", priceCurrency: "EUR", name: "Premium — saisonnier" },
     ],
     provider: {
       "@type": "Organization",
@@ -401,6 +402,7 @@ export default async function Home() {
               <ContactButton locale={locale} variant="dark" intent="demo" />
             </div>
             <p className="mx-auto mt-5 max-w-sm text-xs font-bold tracking-wide text-[#f7f1e4] lg:mx-0">{t.priceNote} · <a href="#planes" className="underline underline-offset-2">{t.ctaSecondary}</a></p>
+            <PhoneLinks locale={locale} className="mt-1 text-[#f7f1e4]" />
             <p className="mx-auto mt-3 max-w-md text-sm text-[#f7f1e4]/95 lg:mx-0">✓ {t.legalBadge}</p>
           </div>
 
@@ -611,6 +613,7 @@ export default async function Home() {
           </Link>
           <ContactButton locale={locale} variant="dark" />
         </div>
+        <PhoneLinks locale={locale} className="mt-4 px-6 text-[#f7f1e4]" />
       </section>
 
       <ContactButton locale={locale} variant="floating" />

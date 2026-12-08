@@ -10,9 +10,10 @@ const copy = {
       { key: "temporada", label: "Saisonnier" },
     ],
     plans: [
-      { key: "basico", name: "Livret d'accueil", price: { anual: "39,99 €", temporada: "7 €" } },
-      { key: "premium", name: "Livret + Check-in", price: { anual: "59,99 €", temporada: "10 €" } },
+      { key: "basico", name: "Livret d'accueil", price: { anual: "39,99 €", temporada: "7 €" }, ttc: { anual: "47,99 €", temporada: "8,40 €" } },
+      { key: "premium", name: "Livret + Check-in", price: { anual: "59,99 €", temporada: "10 €" }, ttc: { anual: "71,99 €", temporada: "12 €" } },
     ],
+    tax: (ttc) => `HT + TVA 20 % · soit ${ttc} TTC`,
     period: { anual: "/ an", temporada: "/ mois" },
     cycleFoot: {
       anual: "par logement · 1 mois offert",
@@ -26,9 +27,10 @@ const copy = {
       { key: "temporada", label: "Seasonal" },
     ],
     plans: [
-      { key: "basico", name: "Welcome book", price: { anual: "€39.99", temporada: "€7" } },
-      { key: "premium", name: "Book + Check-in", price: { anual: "€59.99", temporada: "€10" } },
+      { key: "basico", name: "Welcome book", price: { anual: "€39.99", temporada: "€7" }, ttc: { anual: "€47.99", temporada: "€8.40" } },
+      { key: "premium", name: "Book + Check-in", price: { anual: "€59.99", temporada: "€10" }, ttc: { anual: "€71.99", temporada: "€12" } },
     ],
+    tax: (ttc) => `excl. VAT (20%) · ${ttc} incl. VAT`,
     period: { anual: "/ year", temporada: "/ month" },
     cycleFoot: {
       anual: "per property · 1 month free",
@@ -42,9 +44,10 @@ const copy = {
       { key: "temporada", label: "Por temporada" },
     ],
     plans: [
-      { key: "basico", name: "Libro de bienvenida", price: { anual: "39,99 €", temporada: "7 €" } },
-      { key: "premium", name: "Libro + Check-in", price: { anual: "59,99 €", temporada: "10 €" } },
+      { key: "basico", name: "Libro de bienvenida", price: { anual: "39,99 €", temporada: "7 €" }, ttc: { anual: "47,99 €", temporada: "8,40 €" } },
+      { key: "premium", name: "Libro + Check-in", price: { anual: "59,99 €", temporada: "10 €" }, ttc: { anual: "71,99 €", temporada: "12 €" } },
     ],
+    tax: (ttc) => `+ IVA 20 % · ${ttc} con IVA`,
     period: { anual: "/ año", temporada: "/ mes" },
     cycleFoot: {
       anual: "por alojamiento · 1 mes gratis",
@@ -95,6 +98,7 @@ export default function PricingCards({ locale = "fr" }) {
             <p className="mt-3 font-display text-4xl text-ink">
               {p.price[cycle]} <span className="text-base font-body font-normal text-ink/60">{t.period[cycle]}</span>
             </p>
+            <p className="mt-1 text-base font-bold text-ink">{t.tax(p.ttc[cycle])}</p>
             <p className="mt-1 text-sm text-ink/60">{t.cycleFoot[cycle]}</p>
             <Link
               href="/panel/registro"

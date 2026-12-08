@@ -17,9 +17,9 @@ export function PriceCalc() {
         <span className="w-12 text-right font-display text-4xl tabular-nums text-ink">{n}</span>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <div><p className="text-sm text-ink/60">Par mois</p><p className="font-display text-4xl tabular-nums text-ink">{eur.format(total)}</p></div>
-        <div><p className="text-sm text-ink/60">Par jour, pour tout l&apos;hôtel</p><p className="font-display text-4xl tabular-nums text-ink">{eur.format(total / 30)}</p></div>
-        <div><p className="text-sm text-ink/60">Par service et par jour</p><p className="font-display text-4xl tabular-nums text-terracotta-deep">{eur.format(SERVICE_PRICE / 30)}</p></div>
+        <div><p className="text-sm text-ink/60">Par mois, HT</p><p className="font-display text-4xl tabular-nums text-ink">{eur.format(total)}</p><p className="text-sm text-ink/60">{eur.format(total * 1.2)} TTC</p></div>
+        <div><p className="text-sm text-ink/60">Par jour HT, pour tout l&apos;hôtel</p><p className="font-display text-4xl tabular-nums text-ink">{eur.format(total / 30)}</p></div>
+        <div><p className="text-sm text-ink/60">Par service et par jour, HT</p><p className="font-display text-4xl tabular-nums text-terracotta-deep">{eur.format(SERVICE_PRICE / 30)}</p></div>
       </div>
     </div>
   );

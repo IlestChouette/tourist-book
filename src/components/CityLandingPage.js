@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import LivretCta from "@/components/LivretCta";
 import { cityPages, getCityPage } from "@/data/cityPages";
 import { WifiIcon, CompassIcon } from "@/components/icons";
 
@@ -17,11 +18,12 @@ const FEATURES = [
   "Réservation de transfert depuis le livret, avec le tarif indicatif affiché.",
   "Français, anglais et espagnol, traduits automatiquement, avec votre logo.",
   "Modifiable en ligne autant de fois que vous le voulez : rien à imprimer, rien à exporter.",
-  "Avec l'offre Premium : check-in avant l'arrivée (pièce d'identité, signature, règlement accepté) et assistant virtuel.",
+  "Avec l'offre Premium : check-in avant l'arrivée (pièce d'identité, signature, règlement accepté), inventaire signé et assistant virtuel.",
 ];
 
 // Articles du blog liés à tous les logements de la Côte d'Azur.
 const READ_ALSO = [
+  { href: "/blog/inventaire-location-saisonniere-modele", label: "Inventaire en location saisonnière : le modèle pièce par pièce" },
   { href: "/blog/loi-le-meur-2026-meubles-tourisme-cote-azur", label: "Loi Le Meur 2026 : ce que doivent faire les hôtes de la Côte d'Azur" },
   { href: "/blog/taxe-sejour-numero-enregistrement-mentions-obligatoires-2026", label: "Taxe de séjour et numéro d'enregistrement : les mentions obligatoires" },
   { href: "/blog/voyageurs-etrangers-cote-azur-traduction-livret-accueil", label: "Voyageurs étrangers sur la Côte d'Azur : pourquoi traduire son livret" },
@@ -36,7 +38,7 @@ export default function CityLandingPage({ slug }) {
 
   const faq = [
     ...(page.faqLocal ?? []),
-    { q: `Combien coûte le livret d'accueil pour un logement à ${page.city} ?`, a: "Dès 7 € par mois sans engagement, ou à l'année dès 39,99 € avec 1 mois offert. L'offre se choisit par logement : Essentiel ou Premium." },
+    { q: `Combien coûte le livret d'accueil pour un logement à ${page.city} ?`, a: "Dès 7 € HT (8,40 € TTC) par mois sans engagement, ou à l'année dès 39,99 € HT (47,99 € TTC) avec 1 mois offert. L'offre se choisit par logement : Essentiel ou Premium." },
     { q: "Comment mes voyageurs reçoivent-ils le livret ?", a: "Par un simple lien ou un QR code, que vous envoyez par WhatsApp, email ou la messagerie Airbnb. Aucune application à installer." },
     { q: "Puis-je modifier mon livret quand je veux ?", a: "Oui, autant de fois que vous le voulez. Les changements sont en ligne tout de suite, sans imprimer ni exporter une seule page." },
     { q: "Combien de temps faut-il pour créer le livret ?", a: "Environ 5 minutes pour un premier logement : nom, photos, wifi, horaires. Le lien est utilisable immédiatement." },
@@ -66,6 +68,7 @@ export default function CityLandingPage({ slug }) {
       <Hero eyebrow="Côte d'Azur" title={`Livret d'accueil numérique à ${page.city}`} />
       <section className="mx-auto max-w-3xl px-6 py-14">
         <p className="max-w-2xl text-lg text-ink/80">{page.intro}</p>
+        <LivretCta className="mt-7" />
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {page.body.map((text, i) => {
@@ -110,12 +113,7 @@ export default function CityLandingPage({ slug }) {
           <p className="font-display italic text-xl text-ink">
             Votre logement à {page.city} mérite un livret d&apos;accueil à la hauteur.
           </p>
-          <Link
-            href="/panel/registro"
-            className="mt-4 inline-block rounded bg-terracotta px-6 py-3.5 font-bold text-ink transition-colors hover:bg-terracotta-deep"
-          >
-            Créer mon compte gratuit →
-          </Link>
+          <LivretCta className="mt-4 justify-center" />
         </div>
 
         <h2 className="mt-14 font-display italic text-2xl text-ink">À lire aussi</h2>

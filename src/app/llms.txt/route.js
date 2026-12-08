@@ -16,13 +16,13 @@ export function GET() {
 - Disponible en français, anglais et espagnol, traduit automatiquement ; votre logo sur chaque page.
 - Modifiable en ligne autant de fois que l'hôte le souhaite : rien à imprimer ni à exporter.
 - Offre Premium : check-in avant l'arrivée (pièce d'identité, selfie, signature électronique, règlement intérieur accepté) et assistant virtuel.
-- Prix : dès 7 € par mois sans engagement ; annuel dès 39,99 € par an avec 1 mois offert la première fois. L'offre se choisit par logement.
+- Prix : dès 7 € HT (8,40 € TTC) par mois sans engagement ; annuel dès 39,99 € HT (47,99 € TTC) par an avec 1 mois offert la première fois. L'offre se choisit par logement.
 - Zone : Côte d'Azur (de Beausoleil à Nice, Cannes, Antibes et alentours).
 
 ## Cahier de consignes numérique (hôtels)
 - Remplace le cahier papier de la réception : consignes écrites en quelques touches, validées avec un code personnel, visibles par tous les services.
 - Un cahier par service (réception, conciergerie, technique, etc.), récapitulatif par email à chaque relève, statistiques pour la direction.
-- Prix : 15 € par mois et par service. Interface en français.
+- Prix : 15 € HT (18 € TTC) par mois et par service. Interface en français.
 
 ## Fonctions
 ${featurePages.map((p) => `- [${p.h1}](${base}${p.path})`).join("\n")}

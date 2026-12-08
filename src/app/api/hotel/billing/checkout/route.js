@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { getHotelContext } from "@/lib/hotelAuth";
 import { hotelServicePriceId, pilotOf } from "@/lib/hotelBilling";
+import { tvaRateId } from "@/lib/stripeTax";
 import { cleanServices } from "@/lib/hotelServices";
 
 const SITE_URL = process.env.SITE_URL || "https://tourist-book.com";
 const fail = (error, status) => NextResponse.json({ error }, { status });
 
-// Ouvre le paiement Stripe de l'abonnement du cahier : 15 €/mois par service,
+// Ouvre le paiement Stripe de l'abonnement du cahier : 15 € HT/mois par service,
 // l'essai gratuit de 14 jours éventuel est repris (premier paiement à son terme). Réservé au manager (propriétaire de l'hôtel).
 export async function POST(request) {
   const ctx = await getHotelContext();
@@ -53,6 +54,7 @@ export async function POST(request) {
         {
           price: await hotelServicePriceId(),
           quantity,
+          tax_rates: [await tvaRateId()],
           ...(managed ? {} : { adjustable_quantity: { enabled: true, minimum: 1, maximum: 20 } }),
         },
       ],

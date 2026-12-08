@@ -78,6 +78,7 @@ async function loadStripe(sinceUnix) {
       email: typeof i.customer === "object" ? i.customer?.email ?? "" : "",
       product: productOf(i),
       amount: i.amount_paid / 100,
+      tax: (i.total_taxes?.reduce((sum, t) => sum + t.amount, 0) ?? i.tax ?? 0) / 100,
       url: i.hosted_invoice_url ?? "",
     }))
     .sort((a, b) => b.date - a.date);

@@ -17,7 +17,7 @@ export const CHAPTERS = [
       n("a3", "step", 1, 2, "Il donne un code personnel à chaque personne", "Chaque personne de l'équipe reçoit un code à 4 chiffres, comme une badgeuse. Il sert à écrire et à valider : on sait qui a fait quoi.", "Aucun mot de passe à retenir."),
       n("a4", "ask", 1, 3, "Des responsables de service ?", "Le manager peut nommer un responsable par service.", null),
       n("a5", "step", 2, 3, "Il nomme un responsable par service", "Avec son code, le responsable voit qui a écrit et qui a validé, ainsi que le suivi et les statistiques, pour les services dont il a la charge, et seulement eux.", "Les chefs de service pilotent leur équipe sans accès à tout l'hôtel."),
-      n("a6", "step", 1, 4, "Il active l'abonnement : 15 € par service et par mois", "Paiement sécurisé en ligne. Il choisit les services qu'il active, il commence par celui qui en a le plus besoin et ajoute les autres quand il veut. Résiliable à tout moment.", "Un prix simple, proportionnel à l'usage."),
+      n("a6", "step", 1, 4, "Il active l'abonnement : 15 € HT par service et par mois", "Paiement sécurisé en ligne. Il choisit les services qu'il active, il commence par celui qui en a le plus besoin et ajoute les autres quand il veut. Résiliable à tout moment.", "Un prix simple, proportionnel à l'usage."),
       n("a7", "step", 1, 5, "Chaque poste s'active avec un code ou un lien email", "Un code à 6 chiffres (valable 10 minutes) ou un lien envoyé par email (24 heures, un seul usage) active l'ordinateur ou la tablette d'un service. Un appareil peut porter jusqu'à 3 services.", "Un poste prêt en quelques minutes, sans compte à créer."),
       n("a8", "ask", 1, 6, "Un poste est à retirer ou à changer ?", "Un appareil est remplacé, perdu, ou une personne quitte l'équipe.", null),
       n("a9", "step", 2, 6, "Le manager déconnecte les appareils du service", "En un clic dans Gestion, il déconnecte tous les appareils d'un service, supprime un accès ou change son mot de passe. Il réactive ensuite les nouveaux postes.", "Le contrôle de l'accès reste entre les mains du manager."),
@@ -178,7 +178,7 @@ export const CHAPTERS = [
     title: "Abonnement et accès",
     intro: "Le paiement, la période de grâce et ce qui se passe si l'on arrête.",
     nodes: [
-      n("g1", "start", 1, 0, "Le manager active des services : 15 € par service et par mois", "Paiement sécurisé. Il ajoute ou retire des services quand il veut.", null),
+      n("g1", "start", 1, 0, "Le manager active des services : 15 € HT par service et par mois", "Paiement sécurisé. Il ajoute ou retire des services quand il veut.", null),
       n("g2", "ask", 1, 1, "Le paiement est-il à jour ?", "Le cahier suit l'état de l'abonnement.", null),
       n("g3", "ok", 1, 2, "Accès complet pour toute l'équipe", "Toute l'équipe écrit, valide et retrouve, au quotidien.", null),
       n("g4", "ask", 2, 1, "En retard depuis moins de 7 jours ?", "Un paiement échoué n'éteint pas le cahier du jour au lendemain.", null),

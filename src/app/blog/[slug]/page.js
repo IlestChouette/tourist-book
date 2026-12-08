@@ -6,9 +6,13 @@ import { blogPosts, getBlogPost } from "@/data/blogPosts";
 import { blogSeo } from "@/data/blogSeo";
 import { cityPages } from "@/data/cityPages";
 import ContactButton from "@/components/ContactButton";
+import LivretCta from "@/components/LivretCta";
+import PhoneLinks from "@/components/PhoneLinks";
 
 // Articles destinés aux hôtels : le message de fin renvoie vers la démo du cahier, pas vers le livret.
 const HOTEL_POSTS = ["cahier-de-consignes-hotel-histoire-numerique"];
+
+const INVENTORY_POST = "inventaire-location-saisonniere-modele";
 
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", { year: "numeric", month: "long", day: "numeric" });
 
@@ -109,17 +113,13 @@ export default async function BlogPostPage({ params }) {
               <ContactButton locale="fr" variant="solid" intent="demo" />
               <Link href="/hotel" className="font-bold text-aqua-deep underline underline-offset-4">Découvrir l&apos;espace hôtels</Link>
             </div>
+            <PhoneLinks topic="hotel" className="mt-3 text-ink/80" />
           </div>
         ) : (
         <div className="mt-14 rounded-xl border border-sand-dim bg-sand-card p-7 text-center">
-          <p className="font-display italic text-xl text-ink">{conciergerie ? "Vous gérez des logements, pour vous ou pour vos propriétaires ?" : "Envie d'un livret comme celui-ci pour votre logement ?"}</p>
+          <p className="font-display italic text-xl text-ink">{post.slug === INVENTORY_POST ? "Votre inventaire dans le livret, signé à l'arrivée (offre Premium)" : conciergerie ? "Vous gérez des logements, pour vous ou pour vos propriétaires ?" : "Envie d'un livret comme celui-ci pour votre logement ?"}</p>
           {conciergerie && <p className="mx-auto mt-3 max-w-xl text-sm text-ink/75">Un seul compte gère autant de logements que vous le voulez : chacun a son livret numérique à votre logo, en français, anglais et espagnol, que vous modifiez en ligne sans rien imprimer.</p>}
-          <Link
-            href="/panel/registro"
-            className="mt-4 inline-block rounded bg-terracotta px-6 py-3.5 font-bold text-ink transition-colors hover:bg-terracotta-deep"
-          >
-            Créer mon compte gratuit →
-          </Link>
+          <LivretCta className="mt-4 justify-center" />
         </div>
         )}
         <section className="mt-12" aria-labelledby="related">

@@ -5,6 +5,78 @@ import { WifiIcon, CompassIcon, CarIcon, ChatIcon, ShieldIcon, BookIcon, UsersIc
 // chance d'être indexée par Google.
 export const blogPosts = [
   {
+    slug: "inventaire-location-saisonniere-modele",
+    title: "Inventaire en location saisonnière : un modèle pièce par pièce et la méthode pour éviter les désaccords",
+    metaDescription:
+      "Modèle d'inventaire de location saisonnière à copier, pièce par pièce : ce qui est obligatoire ou recommandé, la méthode à l'arrivée et la signature sur le téléphone.",
+    excerpt: "Un modèle à copier pièce par pièce, ce que dit Service-Public, et la méthode pour que le voyageur et vous partiez sur la même liste.",
+    publishedAt: "2026-12-03",
+    blocks: [
+      {
+        type: "lead",
+        text: "L'inventaire d'une location saisonnière est la liste, pièce par pièce, de ce que vous mettez à disposition du voyageur : meubles, appareils, vaisselle, linge. Il n'est pas obligatoire à l'arrivée et au départ d'un meublé de tourisme, mais il est recommandé : c'est le point de départ commun si un objet manque ou est abîmé.",
+      },
+      {
+        type: "text",
+        heading: "Inventaire ou état des lieux : est-ce obligatoire ?",
+        paragraphs: [
+          "Selon Service-Public, faire un état des lieux d'entrée et de sortie lors de la location d'un meublé de tourisme n'est pas obligatoire, mais recommandé. Quand vous le faites, il se fait avec le voyageur, par écrit et en deux exemplaires. L'état des lieux d'entrée mentionne ce qui ne correspond pas à la description du logement, et s'accompagne d'un inventaire détaillé du mobilier et des objets mis à disposition.",
+          "À ne pas confondre avec l'état descriptif : la description du logement et de ses équipements, que le loueur remet au futur locataire avec le prix et les conditions.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Modèle d'inventaire pièce par pièce, à copier",
+        paragraphs: [
+          "Copiez ces listes, retirez ce que vous n'avez pas, ajoutez les quantités. Une ligne par objet : « 6 verres à vin » se vérifie mieux que « vaisselle ».",
+        ],
+      },
+      {
+        type: "icons",
+        items: [
+          { icon: KeyIcon, title: "Entrée", text: "Jeux de clés, badge, télécommande de garage ou de portail, porte-manteau, miroir." },
+          { icon: UsersIcon, title: "Salon", text: "Canapé, table basse, téléviseur, télécommandes, box internet, lampes, coussins, climatiseur et sa télécommande." },
+          { icon: BookIcon, title: "Cuisine", text: "Réfrigérateur, plaques, four ou micro-ondes, cafetière, bouilloire, grille-pain, assiettes, verres, couverts, casseroles, poêles, couteaux." },
+          { icon: MoonIcon, title: "Chambre", text: "Lit, matelas, oreillers, couette, jeux de draps, cintres, tables de chevet, lampes." },
+          { icon: ShieldIcon, title: "Salle de bain et ménage", text: "Serviettes, sèche-cheveux, tapis de bain, étendoir, fer et table à repasser, aspirateur, balai." },
+          { icon: CompassIcon, title: "Extérieur", text: "Table et chaises de terrasse, parasol, transats, barbecue ou plancha." },
+        ],
+      },
+      {
+        type: "steps",
+        items: [
+          { n: "1", title: "Avant l'arrivée", text: "Mettez la liste à jour après le dernier ménage et notez les défauts déjà présents." },
+          { n: "2", title: "À l'arrivée", text: "Le voyageur vérifie, signale ce qui manque et signe. Vous gardez une trace datée." },
+          { n: "3", title: "Au départ", text: "Reprenez la même liste. Une différence se discute sur une base écrite, pas sur un souvenir." },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Et le dépôt de garantie ?",
+        paragraphs: [
+          "Toujours selon Service-Public, le dépôt de garantie est restitué selon les conditions prévues dans le contrat. Des retenues sont possibles pour des dégradations causées par le client, hors vétusté ou cas de force majeure, et le client peut demander les justificatifs des frais. D'où l'intérêt d'écrire ces conditions dans le contrat et de partir d'un inventaire précis.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "L'inventaire signé sur le téléphone du voyageur",
+        paragraphs: [
+          "Avec l'offre Premium de Tourist Book, vous écrivez votre inventaire une fois, pièce par pièce, et vous l'activez dans le livret d'accueil du logement. Après son check-in, le voyageur le consulte sur son téléphone, peut signaler une différence et signe avec le doigt. Il garde 4 heures après la signature pour ajouter une remarque. Vous recevez un email et vous retrouvez la signature et les remarques dans la réservation.",
+          "C'est une confirmation de ce que le voyageur a trouvé à son arrivée. Elle ne comporte ni photos ni PDF, ne couvre pas le départ et ne remplace pas un état des lieux contradictoire en deux exemplaires : si vous en avez besoin, gardez-le en plus.",
+          "L'offre Premium coûte 10 € HT (12 € TTC) par mois et par logement sans engagement, ou 59,99 € HT (71,99 € TTC) à l'année. Elle comprend aussi le check-in avant l'arrivée.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Une liste écrite et vue à l'arrivée vaut mieux qu'un souvenir discuté au départ.",
+      },
+      {
+        type: "note",
+        text: "Source : Service-Public.gouv.fr, « Règles d'une location de vacances entre particuliers (meublé de tourisme) », page vérifiée le 20 août 2026. Cet article donne une information générale et ne remplace pas un avis juridique.",
+      },
+    ],
+  },
+  {
     slug: "cahier-de-consignes-hotel-histoire-numerique",
     title: "Le cahier de consignes d'hôtel : son histoire, son utilité, et son passage au numérique",
     metaDescription:
@@ -63,7 +135,7 @@ export const blogPosts = [
         paragraphs: [
           "Tourist Book est parti d'une idée simple : garder ce qui fait la force du cahier (un endroit unique, écrit en quelques secondes, que tout le monde voit) et lui ajouter ce que le papier ne sait pas faire.",
           "Chaque service a son cahier, et chaque message arrive à la bonne équipe. Chacun valide avec son code personnel : la direction sait qui a fait quoi, et quand. Ce qui est urgent reste en haut tant que ce n'est pas fait, et un récapitulatif part par email avant chaque relève. Pour la direction, des statistiques montrent les chambres qui reviennent et le temps mis à régler les problèmes, avec des exports Excel et PDF à vos couleurs.",
-          "Tourist Book ne remplace pas votre logiciel de gestion : il fait une seule chose, la transmission entre équipes. Il est prêt en une dizaine de minutes, sans formation, et coûte 15 € par service et par mois. L'essai est gratuit pendant 14 jours, jusqu'à 3 services, sans carte bancaire. Le produit est jeune : les premiers hôtels sont accompagnés personnellement, et on configure ensemble leur premier service.",
+          "Tourist Book ne remplace pas votre logiciel de gestion : il fait une seule chose, la transmission entre équipes. Il est prêt en une dizaine de minutes, sans formation, et coûte 15 € HT (18 € TTC) par service et par mois. L'essai est gratuit pendant 14 jours, jusqu'à 3 services, sans carte bancaire. Le produit est jeune : les premiers hôtels sont accompagnés personnellement, et on configure ensemble leur premier service.",
         ],
       },
       {

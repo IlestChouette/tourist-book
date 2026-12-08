@@ -4,9 +4,9 @@ export const cityPages = [
   {
     slug: "nice",
     city: "Nice",
-    metaTitle: "Livret d'accueil numérique à Nice — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Nice : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre logement à Nice : wifi, horaires, recommandations du Vieux Nice à la Promenade des Anglais, en un lien.",
+      "Wifi, accès et vos bonnes adresses, du Vieux Nice à la Promenade : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "Nice concentre une grande partie de la location courte durée de la Côte d'Azur, du Vieux Nice à la Promenade des Anglais en passant par Cimiez. Beaucoup de voyageurs arrivent par l'aéroport, souvent en horaires décalés, et posent les mêmes questions : où se garer, comment entrer dans l'immeuble, quel bus prendre pour la Promenade.",
       body: [
@@ -22,9 +22,9 @@ export const cityPages = [
   {
     slug: "cannes",
     city: "Cannes",
-    metaTitle: "Livret d'accueil numérique à Cannes — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Cannes : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre logement à Cannes : wifi, horaires, recommandations de la Croisette au Suquet, en un lien.",
+      "Wifi, accès et vos bonnes adresses, de la Croisette au Suquet : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "Entre la Croisette, le Suquet et Palm Beach, les locations à Cannes accueillent un mélange de voyageurs d'affaires pendant les événements et de vacanciers le reste de l'année — deux publics qui n'ont pas les mêmes questions ni le même rythme d'arrivée.",
     body: [
@@ -40,9 +40,9 @@ export const cityPages = [
   {
     slug: "antibes",
     city: "Antibes",
-    metaTitle: "Livret d'accueil numérique à Antibes — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Antibes : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre logement à Antibes : wifi, horaires, recommandations du Vieil Antibes à Juan-les-Pins, en un lien.",
+      "Wifi, accès et vos bonnes adresses, du Vieil Antibes à Juan-les-Pins : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "Du Vieil Antibes à Juan-les-Pins et au Cap d'Antibes, les logements de la commune couvrent des ambiances très différentes — un studio dans les remparts n'a pas les mêmes contraintes d'accès qu'une villa du Cap. Un livret d'accueil numérique s'adapte à chaque logement individuellement, pas à un modèle générique.",
     body: [
@@ -59,9 +59,9 @@ export const cityPages = [
   {
     slug: "menton",
     city: "Menton",
-    metaTitle: "Livret d'accueil numérique à Menton — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Menton : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre location à Menton : wifi, horaires, adresses de la vieille ville à Garavan, traduction automatique, en un lien.",
+      "Wifi, accès et vos bonnes adresses, de la vieille ville à Garavan : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "À Menton, entre la vieille ville, le port, Garavan et la frontière italienne toute proche, les voyageurs arrivent en train ou en voiture avec des questions très concrètes : où se garer, comment rejoindre le centre à pied, où manger près de la plage. Un livret d'accueil numérique y répond avant même qu'ils ne les posent.",
     body: [
@@ -77,9 +77,9 @@ export const cityPages = [
   {
     slug: "beausoleil",
     city: "Beausoleil",
-    metaTitle: "Livret d'accueil numérique à Beausoleil — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Beausoleil : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre location à Beausoleil, aux portes de Monaco : wifi, horaires, accès, recommandations, en un lien.",
+      "Wifi, accès et vos bonnes adresses, aux portes de Monaco : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "Beausoleil est collée à Monaco : les voyageurs y séjournent pour la principauté tout en cherchant un logement plus accessible, souvent avec des rues en pente et des immeubles où l'entrée n'est pas évidente. Un livret d'accueil numérique leur donne dès l'arrivée les bonnes indications.",
     body: [
@@ -95,9 +95,9 @@ export const cityPages = [
   {
     slug: "villefranche-sur-mer",
     city: "Villefranche-sur-Mer",
-    metaTitle: "Livret d'accueil numérique à Villefranche — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Villefranche : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre location à Villefranche-sur-Mer : wifi, horaires, adresses de la vieille ville au port, en un lien.",
+      "Wifi, accès et vos bonnes adresses, de la vieille ville au port : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "Villefranche-sur-Mer s'étend autour de sa rade, de la vieille ville au port de la Darse et aux plages. Entre ruelles, escaliers et voyageurs de passage venus par la mer ou par Nice, un livret d'accueil numérique aide chacun à trouver son logement et les bonnes adresses.",
     body: [
@@ -113,9 +113,9 @@ export const cityPages = [
   {
     slug: "cagnes-sur-mer",
     city: "Cagnes-sur-Mer",
-    metaTitle: "Livret d'accueil numérique à Cagnes-sur-Mer — Tourist Book",
+    metaTitle: "Livret d'accueil Airbnb à Cagnes-sur-Mer : prêt en 5 min",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre location à Cagnes-sur-Mer : wifi, horaires, accès depuis l'aéroport de Nice, recommandations, en un lien.",
+      "Wifi, accès et vos bonnes adresses, du Haut-de-Cagnes au Cros : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "Cagnes-sur-Mer se partage entre Haut-de-Cagnes, Cros-de-Cagnes et l'hippodrome, à quelques minutes de l'aéroport de Nice. Les voyageurs y arrivent souvent à des horaires décalés : un livret d'accueil numérique leur donne l'accès, le wifi et les consignes sans que vous ayez à répondre en pleine nuit.",
     body: [
@@ -131,9 +131,9 @@ export const cityPages = [
   {
     slug: "saint-jean-cap-ferrat",
     city: "Saint-Jean-Cap-Ferrat",
-    metaTitle: "Livret d'accueil numérique à Saint-Jean-Cap-Ferrat",
+    metaTitle: "Livret d'accueil Airbnb à Saint-Jean-Cap-Ferrat",
     metaDescription:
-      "Créez le livret d'accueil numérique de votre location à Saint-Jean-Cap-Ferrat : wifi, horaires, accès, plages et adresses, en un lien.",
+      "Wifi, accès et vos bonnes adresses : un lien ou un QR code, en 3 langues. Prêt en 5 minutes, dès 8,40 € TTC par mois sans engagement.",
     intro:
       "La presqu'île de Saint-Jean-Cap-Ferrat réunit le port, les plages, les villas et le sentier du tour du Cap. Les voyageurs y cherchent la tranquillité, mais ont besoin de repères : accès au logement, stationnement, plages à proximité, commerces. Un livret d'accueil numérique les leur donne dans un seul lien.",
     body: [

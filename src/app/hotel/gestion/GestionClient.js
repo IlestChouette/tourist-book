@@ -185,10 +185,10 @@ function BillingCard({ billing, servicesDirty = false }) {
         {pastDue
           ? "Le dernier paiement a échoué. Mettez à jour votre carte pour que le cahier reste accessible à vos équipes."
           : pilotOn
-            ? "Vous testez le cahier gratuitement, avec 3 services au plus. Aucune carte n'est demandée. Pour continuer après l'essai, choisissez vos services et abonnez-vous : le premier paiement n'a lieu qu'à la fin de l'essai (15 € par mois et par service). Les services que vous ne payez pas passent en pause, sans rien perdre."
+            ? "Vous testez le cahier gratuitement, avec 3 services au plus. Aucune carte n'est demandée. Pour continuer après l'essai, choisissez vos services et abonnez-vous : le premier paiement n'a lieu qu'à la fin de l'essai (15 € HT, soit 18 € TTC, par mois et par service). Les services que vous ne payez pas passent en pause, sans rien perdre."
             : pilotOver
-              ? "Le cahier est bloqué. Vos consignes sont conservées. Choisissez les services à garder (carte « Services » plus haut) et abonnez-vous : seuls les services payés rouvrent, les autres restent en pause. 15 € par mois et par service."
-              : "Le cahier s'ouvre à vos équipes dès le paiement. 15 € par mois et par service (réception, conciergerie, technique…), sans mois d'essai. Résiliable à tout moment : le cahier reste actif jusqu'à la fin du mois payé."}
+              ? "Le cahier est bloqué. Vos consignes sont conservées. Choisissez les services à garder (carte « Services » plus haut) et abonnez-vous : seuls les services payés rouvrent, les autres restent en pause. 15 € HT (18 € TTC) par mois et par service."
+              : "Le cahier s'ouvre à vos équipes dès le paiement. 15 € HT (18 € TTC) par mois et par service (réception, conciergerie, technique…), sans mois d'essai. Résiliable à tout moment : le cahier reste actif jusqu'à la fin du mois payé."}
       </p>
       {pastDue ? (
         <button type="button" disabled={busy} onClick={() => go("/api/hotel/billing/portal")} className={`${btn} mt-4`}>Mettre à jour le paiement</button>
@@ -456,7 +456,7 @@ export default function GestionClient({ userId, hotel, tags, places, staff, stat
       </Card>
 
       {servicesInfo && (
-        <Card title="Services" hint="Chaque service est facturé 15 € par mois. Cochez ceux qui utilisent le cahier : vous pouvez en ajouter ou en retirer à tout moment.">
+        <Card title="Services" hint="Chaque service est facturé 15 € HT (18 € TTC) par mois. Cochez ceux qui utilisent le cahier : vous pouvez en ajouter ou en retirer à tout moment.">
           <ServicesEditor
             selected={servicesInfo.selected}
             initialCustom={servicesInfo.custom}

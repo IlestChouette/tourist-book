@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ContactButton from "@/components/ContactButton";
+import PhoneLinks from "@/components/PhoneLinks";
 import Link from "next/link";
 import { Icon } from "./cahier/CahierIcons";
 import { EmailMockup, PhoneKind, PhonePin, StatsMockup, TabletMockup } from "./Mockups";
@@ -95,7 +96,7 @@ export default function HotelLandingPage() {
         operatingSystem: "Web",
         description: DESCRIPTION,
         url: URL,
-        offers: { "@type": "Offer", price: "15", priceCurrency: "EUR", description: "Par mois et par service" },
+        offers: { "@type": "Offer", price: "18", priceCurrency: "EUR", description: "TTC, par mois et par service (15 € HT)" },
         provider: { "@type": "Organization", name: "Tourist Book", url: "https://tourist-book.com" },
       },
       {
@@ -134,6 +135,7 @@ export default function HotelLandingPage() {
               <ContactButton locale="fr" variant="solid" intent="demo" />
               <a href="#comment" className="text-base font-bold text-[#f7f1e4] underline underline-offset-4 hover:text-white">Voir comment ça marche</a>
             </div>
+            <PhoneLinks topic="hotel" className="mt-3 text-[#f7f1e4]" />
             <p className="mt-5 text-sm text-[#f7f1e4]">Prêt en 10 minutes · Aucune formation nécessaire · Pour les équipes de réception, conciergerie, technique…</p>
           </div>
           <div className="mx-auto w-full max-w-md md:max-w-none">
@@ -261,12 +263,14 @@ export default function HotelLandingPage() {
           <h2 className="font-display italic text-3xl text-ink sm:text-4xl">Un tarif simple, par service.</h2>
           <p className="mt-4 text-lg text-ink/75">Vous ne payez que les services que vous utilisez : réception, conciergerie, technique, housekeeping…</p>
           <div className="mx-auto mt-8 max-w-sm rounded-2xl border-2 border-ink bg-sand p-8">
-            <p className="font-display italic text-6xl text-ink">15 €</p>
+            <p className="font-display italic text-6xl text-ink">15 € <span className="text-2xl">HT</span></p>
             <p className="mt-1 text-lg font-bold text-ink">par mois et par service</p>
+            <p className="mt-1 text-base text-ink">+ TVA 20 % · soit 18 € TTC</p>
             <p className="mt-4 text-ink/70">Statistiques, exports Excel et PDF, récap par email : tout est inclus.</p>
             <p className="mt-3 text-sm font-bold text-aqua-deep">14 jours d'essai gratuit, jusqu'à 3 services, sans carte.</p>
           </div>
           <div className="mt-8 flex justify-center"><ContactButton locale="fr" variant="solid" intent="demo" /></div>
+          <PhoneLinks topic="hotel" className="mt-3 text-ink/80" />
         </div>
       </section>
 
@@ -294,6 +298,7 @@ export default function HotelLandingPage() {
           <Link href="/hotel/connexion" className="text-base font-bold text-[#f7f1e4] underline underline-offset-4">J'ai déjà un espace</Link>
         </div>
         <p className="mt-5 px-6 text-sm text-[#f7f1e4]/80">Une question ? Écrivez-nous : <a href="mailto:allo@ilestchouette.fr" className="font-bold underline underline-offset-2">allo@ilestchouette.fr</a></p>
+        <PhoneLinks topic="hotel" className="mt-1 px-6 text-[#f7f1e4]" />
       </section>
     </main>
   );

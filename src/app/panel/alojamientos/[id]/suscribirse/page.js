@@ -23,14 +23,14 @@ const content = {
       {
         key: "basico",
         name: "Livret d'accueil",
-        price: { anual: "39,99 €", temporada: "7 €" },
+        price: { anual: "39,99 €", temporada: "7 €" }, ttc: { anual: "47,99 €", temporada: "8,40 €" },
         period: { anual: "/ an", temporada: "/ mois" },
         features: ["Livret numérique multilingue", "Livre d'or", "Guide local", "Assistant"],
       },
       {
         key: "premium",
         name: "Livret + Check-in",
-        price: { anual: "59,99 €", temporada: "10 €" },
+        price: { anual: "59,99 €", temporada: "10 €" }, ttc: { anual: "71,99 €", temporada: "12 €" },
         period: { anual: "/ an", temporada: "/ mois" },
         features: [
           "Tout ce qui est inclus dans l'offre Essentiel",
@@ -40,6 +40,7 @@ const content = {
         ],
       },
     ],
+    tax: (ttc) => `HT + TVA 20 % · soit ${ttc} TTC`,
     redirecting: "Redirection…",
     startTrial: "Démarrer l'essai gratuit →",
     subscribe: "S'abonner →",
@@ -62,14 +63,14 @@ const content = {
       {
         key: "basico",
         name: "Welcome book",
-        price: { anual: "€39.99", temporada: "€7" },
+        price: { anual: "€39.99", temporada: "€7" }, ttc: { anual: "€47.99", temporada: "€8.40" },
         period: { anual: "/ year", temporada: "/ month" },
         features: ["Multilingual digital welcome book", "Guestbook", "Local guide", "Assistant"],
       },
       {
         key: "premium",
         name: "Book + Check-in",
-        price: { anual: "€59.99", temporada: "€10" },
+        price: { anual: "€59.99", temporada: "€10" }, ttc: { anual: "€71.99", temporada: "€12" },
         period: { anual: "/ year", temporada: "/ month" },
         features: [
           "Everything in the Essential plan",
@@ -79,6 +80,7 @@ const content = {
         ],
       },
     ],
+    tax: (ttc) => `excl. VAT (20%) · ${ttc} incl. VAT`,
     redirecting: "Redirecting…",
     startTrial: "Start free trial →",
     subscribe: "Subscribe →",
@@ -101,14 +103,14 @@ const content = {
       {
         key: "basico",
         name: "Libro de bienvenida",
-        price: { anual: "39,99 €", temporada: "7 €" },
+        price: { anual: "39,99 €", temporada: "7 €" }, ttc: { anual: "47,99 €", temporada: "8,40 €" },
         period: { anual: "/ año", temporada: "/ mes" },
         features: ["Livret digital multilingüe", "Libro de oro", "Carta local", "Asistente"],
       },
       {
         key: "premium",
         name: "Libro + Check-in",
-        price: { anual: "59,99 €", temporada: "10 €" },
+        price: { anual: "59,99 €", temporada: "10 €" }, ttc: { anual: "71,99 €", temporada: "12 €" },
         period: { anual: "/ año", temporada: "/ mes" },
         features: [
           "Todo lo del plan Básico",
@@ -118,6 +120,7 @@ const content = {
         ],
       },
     ],
+    tax: (ttc) => `+ IVA 20 % · ${ttc} con IVA`,
     redirecting: "Redirigiendo…",
     startTrial: "Empezar prueba gratuita →",
     subscribe: "Suscribirse →",
@@ -199,6 +202,7 @@ export default function SuscribirsePropiedadPage({ params }) {
               <p className="mt-1 text-2xl font-bold text-ink">
                 {p.price[cycle]} <span className="text-sm font-normal text-ink/60">{p.period[cycle]}</span>
               </p>
+              <p className="text-base font-bold text-ink">{t.tax(p.ttc[cycle])}</p>
               <ul className="mt-4 grid gap-1.5 text-sm text-ink/80">
                 {p.features.map((f) => (
                   <li key={f}>• {f}</li>

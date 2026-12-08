@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { createClient } from "@/lib/supabase/server";
+import { tvaRateId } from "@/lib/stripeTax";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const PRICE_BY_PLAN = {
@@ -77,7 +78,7 @@ export async function POST(request) {
     mode: "subscription",
     customer: customerId,
     allow_promotion_codes: true,
-    line_items: [{ price: priceId, quantity: 1 }],
+    line_items: [{ price: priceId, quantity: 1, tax_rates: [await tvaRateId()] }],
     subscription_data: {
       ...(grantTrial ? { trial_period_days: 30 } : {}),
       metadata: { host_id: user.id, property_id: propertyId, plan, cycle },

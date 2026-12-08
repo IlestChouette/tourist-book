@@ -1,6 +1,17 @@
 // Titres et descriptions pensés pour les résultats Google (≈ 60 et ≈ 155 caractères) ; le titre long
 // reste le H1 de l'article. Le titre de page est « seoTitle — Tourist Book ».
 export const blogSeo = {
+  "inventaire-location-saisonniere-modele": {
+    seoTitle: "Inventaire location saisonnière : modèle gratuit",
+    description: "Modèle gratuit d'inventaire de location saisonnière, pièce par pièce, à copier. Obligatoire ou non, méthode à l'arrivée et signature sur téléphone.",
+    // Réponses tirées de l'article lui-même (rien d'ajouté).
+    faq: [
+      { q: "L'inventaire est-il obligatoire en location saisonnière ?", a: "Pour un meublé de tourisme, l'état des lieux d'entrée et de sortie n'est pas obligatoire mais recommandé, selon Service-Public. Quand on le fait, il s'accompagne d'un inventaire détaillé du mobilier et des objets mis à disposition." },
+      { q: "Que mettre dans un inventaire de location saisonnière ?", a: "Pièce par pièce, le mobilier, les appareils, la vaisselle, le linge, les clés et télécommandes, avec les quantités et les défauts déjà présents." },
+      { q: "Peut-on retenir le dépôt de garantie pour un objet cassé ?", a: "Des retenues sont possibles pour des dégradations causées par le client, hors vétusté ou cas de force majeure, selon les conditions du contrat. Le client peut demander les justificatifs." },
+      { q: "Le voyageur peut-il signer l'inventaire sur son téléphone ?", a: "Avec l'offre Premium de Tourist Book, oui : après son check-in, il consulte l'inventaire dans le livret, signale une différence et signe. Cela ne remplace pas un état des lieux contradictoire." },
+    ],
+  },
   "cahier-de-consignes-hotel-histoire-numerique": {
     seoTitle: "Cahier de consignes d'hôtel : histoire et usage",
     description: "À quoi sert le cahier de consignes d'un hôtel ? Son histoire, pourquoi il compte pour la transmission entre équipes, et son passage au numérique.",
@@ -10,7 +21,7 @@ export const blogSeo = {
       { q: "D'où vient le cahier de consignes ?", a: "Il n'a pas d'inventeur ni de date connus. Le besoin est aussi ancien que le travail en équipes qui se relaient : dès qu'un lieu fonctionne jour et nuit, ce que sait l'un doit passer à l'autre." },
       { q: "Quelles sont les limites du cahier papier ?", a: "On le lit une fois puis on l'oublie, rien n'indique si une consigne a été faite, l'écriture n'est pas toujours lisible, et on ne peut pas mesurer ce qui revient ou le temps mis à régler un problème." },
       { q: "Qu'apporte un cahier de consignes numérique ?", a: "Un cahier par service, une validation par code personnel, les urgences en haut tant qu'elles ne sont pas faites, un récapitulatif par email avant chaque relève et des statistiques pour la direction." },
-      { q: "Combien coûte le cahier de consignes Tourist Book ?", a: "15 € par service et par mois, avec 14 jours d'essai gratuit jusqu'à 3 services, sans carte bancaire." },
+      { q: "Combien coûte le cahier de consignes Tourist Book ?", a: "15 € HT (18 € TTC) par service et par mois, avec 14 jours d'essai gratuit jusqu'à 3 services, sans carte bancaire." },
     ],
   },
   "airbnb-regles-de-la-maison-20-novembre-2026": {
